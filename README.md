@@ -35,5 +35,5 @@ All audits are stored in the [audits](./audits/) folder.
 
 ## License
 
-`src/Morpho.sol` is under `GPL-2.0-or-later` (see [`LICENSE`](./LICENSE)). All other files are under `MIT` (see [`LICENSE-MIT`](./LICENSE-MIT)), except `test/helpers/WadMath.sol`, which is under `GPL-3.0-or-later` and adapted from USM.
+`src/Morpho.sol` is under `GPL-2.0-or-later` (see [`LICENSE`](./LICENSE)). All other files are under `MIT` (see [`LICENSE-MIT`](./LICENSE-MIT)), except `test/helpers/WadMath.sol` (adapted from USM, `GPL-3.0-or-later`) and `src/periphery/pre-liquidation/libraries/SafeTransferLib.sol` (adapted from Solmate, `AGPL-3.0-only`).
 The previous license (BUSL-1.1) can be found [here](https://github.com/morpho-org/morpho-blue/blob/1bcfbfdfa284597ae526d082dd34bcd182d15d27/LICENSE) for reference.
