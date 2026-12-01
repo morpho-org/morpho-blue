@@ -38,6 +38,10 @@ contract AdaptiveCurveIrmHarness is AdaptiveCurveIrm {
         return ConstantsLib.MAX_RATE_AT_TARGET;
     }
 
+    function curveSteepness() external pure returns (int256) {
+        return ConstantsLib.CURVE_STEEPNESS;
+    }
+
     function wexpUpperValue() external pure returns (int256) {
         return ExpLib.WEXP_UPPER_VALUE;
     }

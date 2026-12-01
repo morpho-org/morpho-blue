@@ -5,6 +5,7 @@ methods {
     function toId(AdaptiveCurveIrmHarness.MarketParams) external returns (AdaptiveCurveIrmHarness.Id) envfree;
     function minRateAtTarget() external returns (int256) envfree;
     function maxRateAtTarget() external returns (int256) envfree;
+    function curveSteepness() external returns (int256) envfree;
     function wexpUpperValue() external returns (int256) envfree;
 
     function ExpLib.wExp(int256 x) internal returns (int256) => summaryWExp(x);
@@ -39,6 +40,32 @@ function summaryWDivDown(uint256 x, uint256 y) returns uint256 {
 
 invariant rateAtTargetInRange(AdaptiveCurveIrmHarness.Id id)
     rateAtTarget(id) == 0 || (rateAtTarget(id) >= minRateAtTarget() && rateAtTarget(id) <= maxRateAtTarget());
+
+// This rule proves that borrowRateView is between MIN_RATE_AT_TARGET / CURVE_STEEPNESS and MAX_RATE_AT_TARGET * CURVE_STEEPNESS.
+rule borrowRateViewInRange(env e, AdaptiveCurveIrmHarness.MarketParams marketParams, AdaptiveCurveIrmHarness.Market market) {
+    requireInvariant rateAtTargetInRange(toId(marketParams));
+
+    // morpho-blue proves invariant borrowLessThanSupply in ConsistentState.
+    require market.totalBorrowAssets <= market.totalSupplyAssets;
+
+    uint256 rate = borrowRateView(e, marketParams, market);
+
+    assert rate >= minRateAtTarget() * 10 ^ 18 / curveSteepness();
+    assert rate <= maxRateAtTarget() * curveSteepness() / 10 ^ 18;
+}
+
+// This rule proves that borrowRate is between MIN_RATE_AT_TARGET / CURVE_STEEPNESS and MAX_RATE_AT_TARGET * CURVE_STEEPNESS.
+rule borrowRateInRange(env e, AdaptiveCurveIrmHarness.MarketParams marketParams, AdaptiveCurveIrmHarness.Market market) {
+    requireInvariant rateAtTargetInRange(toId(marketParams));
+
+    // morpho-blue proves invariant borrowLessThanSupply in ConsistentState.
+    require market.totalBorrowAssets <= market.totalSupplyAssets;
+
+    uint256 rate = borrowRate(e, marketParams, market);
+
+    assert rate >= minRateAtTarget() * 10 ^ 18 / curveSteepness();
+    assert rate <= maxRateAtTarget() * curveSteepness() / 10 ^ 18;
+}
 
 // This rule proves that borrowRateView never reverts when called with msg.value == 0.
 rule borrowRateViewNeverReverts(env e, AdaptiveCurveIrmHarness.MarketParams marketParams, AdaptiveCurveIrmHarness.Market market) {
