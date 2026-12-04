@@ -15,7 +15,7 @@ library ExpLib {
     int256 internal constant LN_WEI_INT = -41.446531673892822312 ether;
 
     /// @dev Above this bound, `wExp` is clipped to avoid overflowing when multiplied with 1 ether.
-    /// @dev This bound is conservatively set 4957 wei below floor(ln(type(int256).max / 1e36) * 1e18).
+    /// @dev This upper bound corresponds to: ln(type(int256).max / 1e36) (scaled by WAD, floored).
     int256 internal constant WEXP_UPPER_BOUND = 93.859467695000404319 ether;
 
     /// @dev The value of wExp(`WEXP_UPPER_BOUND`).
