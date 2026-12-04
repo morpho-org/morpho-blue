@@ -14,11 +14,7 @@ import {UtilsLib as MorphoUtilsLib} from "../../../libraries/UtilsLib.sol";
 
 /// @dev Library to compute borrowRateView and expectedMarketBalances with only the market id.
 /// @dev Must be used only for markets with an AdaptiveCurveIrm as irm.
-/// @dev The caller is responsible for ensuring that `adaptiveCurveIrm` is the market's own IRM
-/// (`marketParams.irm == adaptiveCurveIrm`). This is not checked by the library: if `adaptiveCurveIrm` is not the
-/// market's IRM (e.g. another `AdaptiveCurveIrm` deployment, or a market with a different IRM including `address(0)`),
-/// `rateAtTarget(id)` returns 0 and the functions silently compute rates from `INITIAL_RATE_AT_TARGET` without
-/// reverting.
+/// @dev The caller is responsible for ensuring that `adaptiveCurveIrm` is the market's own IRM (`marketParams.irm == adaptiveCurveIrm`).
 library AdaptiveCurveIrmLib {
     using MathLib for int256;
     using UtilsLib for int256;
