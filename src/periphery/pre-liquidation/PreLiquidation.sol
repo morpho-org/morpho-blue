@@ -78,6 +78,7 @@ contract PreLiquidation is IPreLiquidation, IMorphoRepayCallback {
     /// - preLCF1 <= preLCF2;
     /// - preLCF1 <= 1;
     /// - 1 <= preLIF1 <= preLIF2 <= 1 / LLTV.
+    /// @dev Warning: If the loan token has no code at deployment, the approval is skipped and the instance is unusable.
     constructor(address morpho, Id id, PreLiquidationParams memory _preLiquidationParams) {
         require(IMorpho(morpho).market(id).lastUpdate != 0, ErrorsLib.NonexistentMarket());
         MarketParams memory _marketParams = IMorpho(morpho).idToMarketParams(id);
