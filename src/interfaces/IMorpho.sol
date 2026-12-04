@@ -181,8 +181,8 @@ interface IMorphoBase {
     /// given for full compatibility and precision.
     /// @dev `msg.sender` must be authorized to manage `onBehalf`'s positions.
     /// @dev Borrowing a large amount can revert for overflow.
-    /// @dev Borrowing a fixed amount of shares can result in receiving more or fewer assets than expected.
-    /// Accrued interest increases the number of assets per borrow share.
+    /// @dev Borrowing an amount of shares may lead to borrow more assets than expected, because accrued interest
+    /// increases the assets per borrow share.
     /// Consider using the `assets` parameter to avoid this.
     /// @param marketParams The market to borrow assets from.
     /// @param assets The amount of assets to borrow.
