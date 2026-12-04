@@ -49,7 +49,7 @@ The PreLiquidation smart-contract enforces the properties:
 
 Note: A pre-liquidation close factor higher than 100% means that the whole position is pre-liquidatable, so using `preLCF2 > 1` allows to make the position entirely pre-liquidatable at a LTV between preLltv and LLTV.
 
-The property `preLIF2 <= 1 / LLTV` and the fact that pre-liquidations are only allowed for `LTV <= LLTV` ensure that pre-liquidations can't worsen the health of the position.
+The property `preLIF2 <= 1 / LLTV` and the fact that pre-liquidations are only allowed for `LTV <= LLTV` ensure that pre-liquidations can't worsen the health of the position as measured by the pre-liquidation oracle.
 
 ### `onPreLiquidate` callback
 
@@ -59,7 +59,8 @@ This mechanism eliminates the need for a flashloan.
 
 ### PreLiquidation Oracle
 
-The `PreLiquidationParams` struct includes a `preLiquidationOracle` attribute, allowing pre-liquidation using any compatible oracle.
+The `preLiquidationOracle` in `PreLiquidationParams` determines whether a position can be pre-liquidated and provides the price used to convert repaid debt into seized collateral.
+The `preLIF` bounds apply relative to this oracle's price, not the market oracle's price.
 This oracle should implement [Morpho's `IOracle` interface](https://github.com/morpho-org/morpho-blue/blob/main/src/interfaces/IOracle.sol) and adhere to the behavior specified in the documentation.
 It's possible to use the corresponding market oracle or any other oracle including OEV solutions.
 
