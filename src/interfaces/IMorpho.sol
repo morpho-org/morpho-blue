@@ -50,8 +50,9 @@ struct Signature {
 /// @dev Consider using the IMorpho interface instead of this one.
 interface IMorphoBase {
     /// @notice The EIP-712 domain separator.
-    /// @dev Warning: Every EIP-712 signed message based on this domain separator can be reused on chains sharing the
-    /// same chain id and on forks because the domain separator would be the same.
+    /// @dev Warning: The domain separator is the same on chains that share the same chain id and have Morpho at the
+    /// same address, including forks where both are unchanged. This allows signed messages to be replayed across
+    /// those chains.
     function DOMAIN_SEPARATOR() external view returns (bytes32);
 
     /// @notice The owner of the contract.
@@ -125,7 +126,7 @@ interface IMorphoBase {
     /// `_accrueInterest` can overflow).
     /// - The oracle should not revert `price`.
     /// - The oracle should not return a very high price (otherwise the computation of `maxBorrow` in `_isHealthy` or of
-    /// `assetsRepaid` in `liquidate` can overflow).
+    /// `seizedAssetsQuoted` in `liquidate` can overflow).
     /// @dev The borrow share price of a market with less than 1e4 assets borrowed can be decreased by manipulations, to
     /// the point where `totalBorrowShares` is very large and borrowing overflows.
     function createMarket(MarketParams memory marketParams) external;
@@ -157,8 +158,8 @@ interface IMorphoBase {
     /// @dev Either `assets` or `shares` should be zero. To withdraw max, pass the `shares`'s balance of `onBehalf`.
     /// @dev `msg.sender` must be authorized to manage `onBehalf`'s positions.
     /// @dev Withdrawing an amount corresponding to more shares than supplied will revert for underflow.
-    /// @dev It is advised to use the `shares` input when withdrawing the full position to avoid reverts due to
-    /// conversion roundings between shares and assets.
+    /// @dev Use the `shares` input to withdraw the full position. Withdrawing the asset balance rounded down can
+    /// leave shares behind due to rounding.
     /// @param marketParams The market to withdraw assets from.
     /// @param assets The amount of assets to withdraw.
     /// @param shares The amount of shares to burn.
@@ -180,7 +181,8 @@ interface IMorphoBase {
     /// given for full compatibility and precision.
     /// @dev `msg.sender` must be authorized to manage `onBehalf`'s positions.
     /// @dev Borrowing a large amount can revert for overflow.
-    /// @dev Borrowing an amount of shares may lead to borrow fewer assets than expected due to slippage.
+    /// @dev Borrowing a fixed amount of shares can result in receiving more or fewer assets than expected.
+    /// Accrued interest increases the number of assets per borrow share.
     /// Consider using the `assets` parameter to avoid this.
     /// @param marketParams The market to borrow assets from.
     /// @param assets The amount of assets to borrow.

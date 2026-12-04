@@ -66,7 +66,7 @@ library AdaptiveCurveIrmLib {
         return avgRate;
     }
 
-    /// @dev Same as the AdaptiveCurveIrm.borrowRate function, but takes the market id as input.
+    /// @dev Mirrors AdaptiveCurveIrm._borrowRate, reading the starting rate at target from the IRM.
     /// @dev Returns avgRate and endRateAtTarget.
     function _borrowRate(Id id, Market memory market, address adaptiveCurveIrm)
         internal
@@ -92,8 +92,8 @@ library AdaptiveCurveIrmLib {
             avgRateAtTarget = ConstantsLib.INITIAL_RATE_AT_TARGET;
             endRateAtTarget = ConstantsLib.INITIAL_RATE_AT_TARGET;
         } else {
-            // The speed is assumed constant between two updates, but it is in fact not constant because of interest.
-            // So the rate is always underestimated.
+            // Holding the initial speed constant can underestimate the end rate at target when interest raises
+            // utilization. The trapezoidal rule can overestimate the constant-speed average.
             int256 speed = ConstantsLib.ADJUSTMENT_SPEED.wMulToZero(err);
             // market.lastUpdate != 0 because it is not the first interaction with this market.
             // Safe "unchecked" cast because block.timestamp - market.lastUpdate <= block.timestamp <= type(int256).max.

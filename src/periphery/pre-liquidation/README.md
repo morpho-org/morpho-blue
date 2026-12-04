@@ -44,7 +44,7 @@ The PreLiquidation smart-contract enforces the properties:
 
 - `preLltv < LLTV`;
 - `preLCF1 <= preLCF2`;
-- `preLFC1 <= 1`;
+- `preLCF1 <= 1`;
 - `1 <= preLIF1 <= preLIF2 <= 1 / LLTV`.
 
 Note: A pre-liquidation close factor higher than 100% means that the whole position is pre-liquidatable, so using `preLCF2 > 1` allows to make the position entirely pre-liquidatable at a LTV between preLltv and LLTV.
