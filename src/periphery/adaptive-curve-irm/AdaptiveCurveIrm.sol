@@ -93,8 +93,8 @@ contract AdaptiveCurveIrm is IAdaptiveCurveIrm {
             avgRateAtTarget = ConstantsLib.INITIAL_RATE_AT_TARGET;
             endRateAtTarget = ConstantsLib.INITIAL_RATE_AT_TARGET;
         } else {
-            // Holding the initial speed constant can underestimate the end rate at target when interest raises
-            // utilization. The trapezoidal rule can overestimate the constant-speed average.
+            // The speed is assumed constant between two updates, but it is in fact not constant because of interest.
+            // So the end rate at target is always underestimated (the trapezoidal average can still be overestimated).
             int256 speed = ConstantsLib.ADJUSTMENT_SPEED.wMulToZero(err);
             // market.lastUpdate != 0 because it is not the first interaction with this market.
             // Safe "unchecked" cast because block.timestamp - market.lastUpdate <= block.timestamp <= type(int256).max.
