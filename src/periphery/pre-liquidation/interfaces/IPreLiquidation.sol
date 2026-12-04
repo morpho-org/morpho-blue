@@ -10,7 +10,7 @@ import {Id, IMorpho, MarketParams} from "../../../interfaces/IMorpho.sol";
 ///  - preLIF1, the pre-liquidation incentive factor when the position LTV is equal to preLltv, scaled by WAD.
 ///  - preLIF2, the pre-liquidation incentive factor when the position LTV is equal to LLTV, scaled by WAD.
 ///  - preLiquidationOracle, the oracle used to assess whether a position can be pre-liquidated and to convert repaid
-///    debt into seized collateral. The preLIF bounds apply relative to this oracle's price, not the market oracle's.
+///    debt into seized collateral.
 struct PreLiquidationParams {
     uint256 preLltv;
     uint256 preLCF1;
