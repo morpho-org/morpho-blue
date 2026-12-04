@@ -28,8 +28,7 @@ library AdaptiveCurveIrmLib {
     using MorphoUtilsLib for uint256;
 
     /// @dev Same as the MorphoBalancesLib.expectedMarketBalances function, but takes the market id as input.
-    /// @dev The caller must ensure `adaptiveCurveIrm` is the market's own `AdaptiveCurveIrm`; a mismatch is not
-    /// detected and silently falls back to `INITIAL_RATE_AT_TARGET`.
+    /// @dev Works only for markets with an AdaptiveCurveIrm as irm.
     /// @dev Returns the expected totalSupplyAssets, totalSupplyShares, totalBorrowAssets, totalBorrowShares.
     function expectedMarketBalances(address morpho, bytes32 id, address adaptiveCurveIrm)
         internal
@@ -61,8 +60,7 @@ library AdaptiveCurveIrmLib {
     }
 
     /// @dev Same as the AdaptiveCurveIrm.borrowRateView function, but takes the market id as input.
-    /// @dev The caller must ensure `adaptiveCurveIrm` is the market's own `AdaptiveCurveIrm`; a mismatch is not
-    /// detected and silently falls back to `INITIAL_RATE_AT_TARGET`.
+    /// @dev Works only for markets with an AdaptiveCurveIrm as irm.
     /// @dev Returns avgRate.
     function borrowRateView(bytes32 id, Market memory market, address adaptiveCurveIrm)
         internal
@@ -74,8 +72,6 @@ library AdaptiveCurveIrmLib {
     }
 
     /// @dev Same as the AdaptiveCurveIrm.borrowRate function, but takes the market id as input.
-    /// @dev The caller must ensure `adaptiveCurveIrm` is the market's own `AdaptiveCurveIrm`; a mismatch is not
-    /// detected and silently falls back to `INITIAL_RATE_AT_TARGET`.
     /// @dev Returns avgRate and endRateAtTarget.
     function _borrowRate(Id id, Market memory market, address adaptiveCurveIrm)
         internal
