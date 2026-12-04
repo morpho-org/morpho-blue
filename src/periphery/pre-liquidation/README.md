@@ -59,8 +59,7 @@ This mechanism eliminates the need for a flashloan.
 
 ### PreLiquidation Oracle
 
-The `preLiquidationOracle` in `PreLiquidationParams` determines whether a position can be pre-liquidated and provides the price used to convert repaid debt into seized collateral.
-The `preLIF` bounds apply relative to this oracle's price, not the market oracle's price.
+The `PreLiquidationParams` struct includes a `preLiquidationOracle` attribute, allowing pre-liquidation using any compatible oracle.
 This oracle should implement [Morpho's `IOracle` interface](https://github.com/morpho-org/morpho-blue/blob/main/src/interfaces/IOracle.sol) and adhere to the behavior specified in the documentation.
 It's possible to use the corresponding market oracle or any other oracle including OEV solutions.
 
