@@ -66,7 +66,7 @@ library AdaptiveCurveIrmLib {
         return avgRate;
     }
 
-    /// @dev Mirrors AdaptiveCurveIrm._borrowRate, reading the starting rate at target from the IRM.
+    /// @dev Same as the AdaptiveCurveIrm.borrowRate function, but takes the market id as input.
     /// @dev Returns avgRate and endRateAtTarget.
     function _borrowRate(Id id, Market memory market, address adaptiveCurveIrm)
         internal
