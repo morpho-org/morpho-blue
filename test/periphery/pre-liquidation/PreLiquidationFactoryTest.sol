@@ -3,7 +3,6 @@ pragma solidity ^0.8.0;
 
 import "./PreLiquidationBaseTest.sol";
 
-import {IPreLiquidationFactory} from "../../../src/periphery/pre-liquidation/interfaces/IPreLiquidationFactory.sol";
 import {ErrorsLib} from "../../../src/periphery/pre-liquidation/libraries/ErrorsLib.sol";
 import {PreLiquidationAddressLib} from "../../../src/periphery/pre-liquidation/libraries/PreLiquidationAddressLib.sol";
 
@@ -48,13 +47,6 @@ contract PreLiquidationFactoryTest is PreLiquidationBaseTest {
         assert(preLiqParams.preLIF2 == preLiquidationParams.preLIF2);
         assert(preLiqParams.preLiquidationOracle == preLiquidationParams.preLiquidationOracle);
 
-        assertPreLiquidationGetters(factory, preLiquidation);
-    }
-
-    function assertPreLiquidationGetters(IPreLiquidationFactory preLiquidationFactory, IPreLiquidation preLiquidation)
-        internal
-        view
-    {
         MarketParams memory preLiqMarketParams = preLiquidation.marketParams();
         assert(preLiqMarketParams.loanToken == marketParams.loanToken);
         assert(preLiqMarketParams.collateralToken == marketParams.collateralToken);
@@ -62,7 +54,7 @@ contract PreLiquidationFactoryTest is PreLiquidationBaseTest {
         assert(preLiqMarketParams.irm == marketParams.irm);
         assert(preLiqMarketParams.lltv == marketParams.lltv);
 
-        assert(preLiquidationFactory.isPreLiquidation(address(preLiquidation)));
+        assert(factory.isPreLiquidation(address(preLiquidation)));
     }
 
     function testCreate2Deployment(PreLiquidationParams memory preLiquidationParams) public {
