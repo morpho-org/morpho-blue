@@ -120,8 +120,8 @@ contract PreLiquidation is IPreLiquidation, IMorphoRepayCallback {
     /// @return repaidAssets The amount of debt repaid.
     /// @dev Either `seizedAssets` or `repaidShares` should be zero.
     /// @dev Reverts if the account is still liquidatable on Morpho after the pre-liquidation (withdrawCollateral will
-    /// fail). This can happen if either the LIF is bigger than 1/LLTV, or if the account is already unhealthy on
-    /// Morpho.
+    /// fail). This can happen if the account is already unhealthy on Morpho, which is possible when the pre-liquidation
+    /// oracle differs from the Morpho oracle.
     /// @dev The pre-liquidation close factor (preLCF) is the maximum proportion of debt that can be pre-liquidated at
     /// once. It increases linearly from preLCF1 at preLltv to preLCF2 at LLTV.
     /// @dev The pre-liquidation incentive factor (preLIF) is the factor by which the repaid debt is multiplied to

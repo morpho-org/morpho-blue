@@ -42,10 +42,10 @@ interface IMorphoSupplyCollateralCallback {
 }
 
 /// @title IMorphoFlashLoanCallback
-/// @notice Interface that users willing to use `flashLoan`'s callback must implement.
+/// @notice Interface that callers of `flashLoan` must implement.
 interface IMorphoFlashLoanCallback {
     /// @notice Callback called when a flash loan occurs.
-    /// @dev The callback is called only if data is not empty.
+    /// @dev The callback is called even if data is empty.
     /// @param assets The amount of assets that was flash loaned.
     /// @param data Arbitrary data passed to the `flashLoan` function.
     function onMorphoFlashLoan(uint256 assets, bytes calldata data) external;
