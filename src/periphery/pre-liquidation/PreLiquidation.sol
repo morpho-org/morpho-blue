@@ -78,6 +78,8 @@ contract PreLiquidation is IPreLiquidation, IMorphoRepayCallback {
     /// - preLCF1 <= preLCF2;
     /// - preLCF1 <= 1;
     /// - 1 <= preLIF1 <= preLIF2 <= 1 / LLTV.
+    /// @dev preLCF2 should be at most type(uint128).max (not checked). Larger values can make preLiquidate revert with
+    /// an overflow, for example preLCF2 = type(uint256).max.
     constructor(address morpho, Id id, PreLiquidationParams memory _preLiquidationParams) {
         require(IMorpho(morpho).market(id).lastUpdate != 0, ErrorsLib.NonexistentMarket());
         MarketParams memory _marketParams = IMorpho(morpho).idToMarketParams(id);
