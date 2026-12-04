@@ -68,12 +68,6 @@ It's possible to use the corresponding market oracle or any other oracle includi
 PreLiquidation contract addresses are generated using the CREATE2 opcode, allowing for predictable address computation depending on pre-liquidation parameters.
 The [`PreLiquidationAddressLib`](./libraries/PreLiquidationAddressLib.sol) library provides a `computePreLiquidationAddress` function, simplifying the computation of a PreLiquidation contract's address.
 
-### Loan token deployment
-
-Morpho allows a market to be created before its loan token is deployed. Wait until the loan token has code before creating a PreLiquidation.
-Otherwise, the constructor's approval silently does nothing. Even after the token is deployed, `preLiquidate` reverts because Morpho cannot pull the repayment without an allowance.
-The factory's fixed CREATE2 salt prevents recreating the instance with the same market ID and parameters. After the token is deployed, create a new instance with different pre-liquidation parameters.
-
 ### Potential preLCF manipulation
 
 A pre-liquidation cannot repay a proportion of the position's debt greater than `preLCF`.
