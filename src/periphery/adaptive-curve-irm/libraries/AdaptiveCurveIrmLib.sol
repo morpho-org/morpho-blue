@@ -14,6 +14,7 @@ import {UtilsLib as MorphoUtilsLib} from "../../../libraries/UtilsLib.sol";
 
 /// @dev Library to compute borrowRateView and expectedMarketBalances with only the market id.
 /// @dev Must be used only for markets with an AdaptiveCurveIrm as irm.
+/// @dev The caller is responsible for ensuring that `adaptiveCurveIrm` is the market's own IRM (`marketParams.irm == adaptiveCurveIrm`).
 library AdaptiveCurveIrmLib {
     using MathLib for int256;
     using UtilsLib for int256;
