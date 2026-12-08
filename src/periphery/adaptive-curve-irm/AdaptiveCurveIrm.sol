@@ -72,7 +72,7 @@ contract AdaptiveCurveIrm is IAdaptiveCurveIrm {
     }
 
     /// @dev Returns avgRate and endRateAtTarget.
-    /// @dev Assumes that the inputs `marketParams` and `id` match.
+    /// @dev Assumes that `market` is the state of the market identified by `id`.
     function _borrowRate(Id id, Market memory market) private view returns (uint256, int256) {
         // Safe "unchecked" cast because the utilization is smaller than 1 (scaled by WAD).
         int256 utilization =
@@ -94,7 +94,7 @@ contract AdaptiveCurveIrm is IAdaptiveCurveIrm {
             endRateAtTarget = ConstantsLib.INITIAL_RATE_AT_TARGET;
         } else {
             // The speed is assumed constant between two updates, but it is in fact not constant because of interest.
-            // So the rate is always underestimated.
+            // So the end rate at target is always underestimated (the trapezoidal average can still be overestimated).
             int256 speed = ConstantsLib.ADJUSTMENT_SPEED.wMulToZero(err);
             // market.lastUpdate != 0 because it is not the first interaction with this market.
             // Safe "unchecked" cast because block.timestamp - market.lastUpdate <= block.timestamp <= type(int256).max.

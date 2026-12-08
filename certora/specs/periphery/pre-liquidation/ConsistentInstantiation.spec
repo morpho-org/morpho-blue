@@ -10,7 +10,7 @@ methods {
 // Ensure constructor requirements.
 
 // Base case for mutually dependent invariants.
-// Ensure that in a successfully deployed contract the preLLTV value is not zero.
+// Ensure that in a successfully deployed contract the LLTV value is not zero.
 invariant lltvNotZero()
     0 < currentContract.LLTV
     {

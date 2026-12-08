@@ -14,6 +14,7 @@ import {UtilsLib as MorphoUtilsLib} from "../../../libraries/UtilsLib.sol";
 
 /// @dev Library to compute borrowRateView and expectedMarketBalances with only the market id.
 /// @dev Must be used only for markets with an AdaptiveCurveIrm as irm.
+/// @dev The caller is responsible for ensuring that `adaptiveCurveIrm` is the market's own IRM (`marketParams.irm == adaptiveCurveIrm`).
 library AdaptiveCurveIrmLib {
     using MathLib for int256;
     using UtilsLib for int256;
@@ -93,7 +94,7 @@ library AdaptiveCurveIrmLib {
             endRateAtTarget = ConstantsLib.INITIAL_RATE_AT_TARGET;
         } else {
             // The speed is assumed constant between two updates, but it is in fact not constant because of interest.
-            // So the rate is always underestimated.
+            // So the end rate at target is always underestimated (the trapezoidal average can still be overestimated).
             int256 speed = ConstantsLib.ADJUSTMENT_SPEED.wMulToZero(err);
             // market.lastUpdate != 0 because it is not the first interaction with this market.
             // Safe "unchecked" cast because block.timestamp - market.lastUpdate <= block.timestamp <= type(int256).max.

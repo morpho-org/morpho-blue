@@ -44,12 +44,12 @@ The PreLiquidation smart-contract enforces the properties:
 
 - `preLltv < LLTV`;
 - `preLCF1 <= preLCF2`;
-- `preLFC1 <= 1`;
+- `preLCF1 <= 1`;
 - `1 <= preLIF1 <= preLIF2 <= 1 / LLTV`.
 
 Note: A pre-liquidation close factor higher than 100% means that the whole position is pre-liquidatable, so using `preLCF2 > 1` allows to make the position entirely pre-liquidatable at a LTV between preLltv and LLTV.
 
-The property `preLIF2 <= 1 / LLTV` and the fact that pre-liquidations are only allowed for `LTV <= LLTV` ensure that pre-liquidations can't worsen the health of the position.
+The property `preLIF2 <= 1 / LLTV` and the fact that pre-liquidations are only allowed for `LTV <= LLTV` ensure that pre-liquidations can't worsen the health of the position as measured by the pre-liquidation oracle.
 
 ### `onPreLiquidate` callback
 
@@ -62,11 +62,6 @@ This mechanism eliminates the need for a flashloan.
 The `PreLiquidationParams` struct includes a `preLiquidationOracle` attribute, allowing pre-liquidation using any compatible oracle.
 This oracle should implement [Morpho's `IOracle` interface](https://github.com/morpho-org/morpho-blue/blob/main/src/interfaces/IOracle.sol) and adhere to the behavior specified in the documentation.
 It's possible to use the corresponding market oracle or any other oracle including OEV solutions.
-
-### PreLiquidationAddressLib
-
-PreLiquidation contract addresses are generated using the CREATE2 opcode, allowing for predictable address computation depending on pre-liquidation parameters.
-The [`PreLiquidationAddressLib`](./libraries/PreLiquidationAddressLib.sol) library provides a `computePreLiquidationAddress` function, simplifying the computation of a PreLiquidation contract's address.
 
 ### Potential preLCF manipulation
 

@@ -12,7 +12,7 @@ methods {
     function _.borrowRateView(Morpho.MarketParams, Morpho.Market) external => DISPATCHER(true);
 }
 
-// Rule: AdaptiveCurveIrmBalancesLib behaves identically to MorphoBalancesLib
+// Rule: AdaptiveCurveIrmLib.expectedMarketBalances behaves identically to MorphoBalancesLib.expectedMarketBalances
 rule balancesLibEquivalence(env e, address morpho, AdaptiveCurveIrm.MarketParams marketParams) {
     require marketParams.irm == AdaptiveCurveIrm;
 

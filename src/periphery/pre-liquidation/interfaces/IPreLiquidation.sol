@@ -9,7 +9,8 @@ import {Id, IMorpho, MarketParams} from "../../../interfaces/IMorpho.sol";
 ///  - preLCF2, the pre-liquidation close factor when the position LTV is equal to LLTV, scaled by WAD.
 ///  - preLIF1, the pre-liquidation incentive factor when the position LTV is equal to preLltv, scaled by WAD.
 ///  - preLIF2, the pre-liquidation incentive factor when the position LTV is equal to LLTV, scaled by WAD.
-///  - preLiquidationOracle, the oracle used to assess whether or not a position can be preliquidated.
+///  - preLiquidationOracle, the oracle used to assess whether a position can be pre-liquidated and to convert between
+///    repaid debt and seized collateral.
 struct PreLiquidationParams {
     uint256 preLltv;
     uint256 preLCF1;
@@ -24,7 +25,7 @@ interface IPreLiquidation {
 
     function ID() external view returns (Id);
 
-    function marketParams() external returns (MarketParams memory);
+    function marketParams() external view returns (MarketParams memory);
 
     function preLiquidationParams() external view returns (PreLiquidationParams memory);
 

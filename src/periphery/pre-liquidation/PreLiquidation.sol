@@ -79,6 +79,7 @@ contract PreLiquidation is IPreLiquidation, IMorphoRepayCallback {
     /// - preLCF1 <= 1;
     /// - 1 <= preLIF1 <= preLIF2 <= 1 / LLTV.
     /// @dev preLCF2 should be at most type(uint128).max. Larger values can make preLiquidate revert with an overflow.
+    /// @dev Warning: If the loan token has no code at deployment, the approval is skipped and the instance is unusable.
     constructor(address morpho, Id id, PreLiquidationParams memory _preLiquidationParams) {
         require(IMorpho(morpho).market(id).lastUpdate != 0, ErrorsLib.NonexistentMarket());
         MarketParams memory _marketParams = IMorpho(morpho).idToMarketParams(id);
@@ -121,8 +122,8 @@ contract PreLiquidation is IPreLiquidation, IMorphoRepayCallback {
     /// @return repaidAssets The amount of debt repaid.
     /// @dev Either `seizedAssets` or `repaidShares` should be zero.
     /// @dev Reverts if the account is still liquidatable on Morpho after the pre-liquidation (withdrawCollateral will
-    /// fail). This can happen if either the LIF is bigger than 1/LLTV, or if the account is already unhealthy on
-    /// Morpho.
+    /// fail). This can happen if the account is already unhealthy on Morpho, which is possible when the pre-liquidation
+    /// oracle differs from the market oracle.
     /// @dev The pre-liquidation close factor (preLCF) is the maximum proportion of debt that can be pre-liquidated at
     /// once. It increases linearly from preLCF1 at preLltv to preLCF2 at LLTV.
     /// @dev The pre-liquidation incentive factor (preLIF) is the factor by which the repaid debt is multiplied to
