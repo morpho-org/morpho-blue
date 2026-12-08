@@ -125,7 +125,7 @@ interface IMorphoBase {
     /// `_accrueInterest` can overflow).
     /// - The oracle should not revert `price`.
     /// - The oracle should not return a very high price (otherwise the computation of `maxBorrow` in `_isHealthy` or of
-    /// `seizedAssetsQuoted` in `liquidate` can overflow).
+    /// `repaidAssets` in `liquidate` when `seizedAssets` is the whole borrower's collateral can overflow).
     /// @dev The borrow share price of a market with less than 1e4 assets borrowed can be decreased by manipulations, to
     /// the point where `totalBorrowShares` is very large and borrowing overflows.
     function createMarket(MarketParams memory marketParams) external;
