@@ -24,7 +24,7 @@ interface IPreLiquidation {
 
     function ID() external view returns (Id);
 
-    function marketParams() external returns (MarketParams memory);
+    function marketParams() external view returns (MarketParams memory);
 
     function preLiquidationParams() external view returns (PreLiquidationParams memory);
 
