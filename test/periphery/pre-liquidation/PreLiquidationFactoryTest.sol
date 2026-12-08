@@ -4,7 +4,6 @@ pragma solidity ^0.8.0;
 import "./PreLiquidationBaseTest.sol";
 
 import {ErrorsLib} from "../../../src/periphery/pre-liquidation/libraries/ErrorsLib.sol";
-import {PreLiquidationAddressLib} from "../../../src/periphery/pre-liquidation/libraries/PreLiquidationAddressLib.sol";
 
 contract PreLiquidationFactoryTest is PreLiquidationBaseTest {
     using MarketParamsLib for MarketParams;
@@ -55,29 +54,6 @@ contract PreLiquidationFactoryTest is PreLiquidationBaseTest {
         assert(preLiqMarketParams.lltv == marketParams.lltv);
 
         assert(factory.isPreLiquidation(address(preLiquidation)));
-    }
-
-    function testCreate2Deployment(PreLiquidationParams memory preLiquidationParams) public {
-        preLiquidationParams = boundPreLiquidationParameters(
-            preLiquidationParams,
-            WAD / 100,
-            marketParams.lltv - 1,
-            WAD / 100,
-            WAD,
-            WAD,
-            WAD.wDivDown(lltv),
-            marketParams.oracle
-        );
-        preLiquidationParams.preLIF2 = preLiquidationParams.preLIF1;
-        preLiquidationParams.preLCF2 = preLiquidationParams.preLCF1;
-
-        factory = new PreLiquidationFactory(address(MORPHO));
-        IPreLiquidation preLiquidation = factory.createPreLiquidation(id, preLiquidationParams);
-
-        address preLiquidationAddress = PreLiquidationAddressLib.computePreLiquidationAddress(
-            address(MORPHO), address(factory), id, preLiquidationParams
-        );
-        assert(address(preLiquidation) == preLiquidationAddress);
     }
 
     function testRedundantPreLiquidation(PreLiquidationParams memory preLiquidationParams) public {

@@ -63,11 +63,6 @@ The `PreLiquidationParams` struct includes a `preLiquidationOracle` attribute, a
 This oracle should implement [Morpho's `IOracle` interface](https://github.com/morpho-org/morpho-blue/blob/main/src/interfaces/IOracle.sol) and adhere to the behavior specified in the documentation.
 It's possible to use the corresponding market oracle or any other oracle including OEV solutions.
 
-### PreLiquidationAddressLib
-
-PreLiquidation contract addresses are generated using the CREATE2 opcode, allowing for predictable address computation depending on pre-liquidation parameters.
-The [`PreLiquidationAddressLib`](./libraries/PreLiquidationAddressLib.sol) library provides a `computePreLiquidationAddress` function, simplifying the computation of a PreLiquidation contract's address.
-
 ### Potential preLCF manipulation
 
 A pre-liquidation cannot repay a proportion of the position's debt greater than `preLCF`.
