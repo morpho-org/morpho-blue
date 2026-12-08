@@ -136,7 +136,8 @@ interface IMorphoBase {
     /// caller is guaranteed to have `assets` tokens pulled from their balance, but the possibility to mint a specific
     /// amount of shares is given for full compatibility and precision.
     /// @dev Supplying a large amount can revert for overflow.
-    /// @dev Supplying an amount of shares may lead to supply more or fewer assets than expected due to slippage.
+    /// @dev Supplying an amount of shares may lead to supply more assets than expected due to accrued interest or
+    /// rounding on other suppliers' transactions, or fewer due to bad debt realization.
     /// Consider using the `assets` parameter to avoid this.
     /// @param marketParams The market to supply assets to.
     /// @param assets The amount of assets to supply.
@@ -180,8 +181,8 @@ interface IMorphoBase {
     /// given for full compatibility and precision.
     /// @dev `msg.sender` must be authorized to manage `onBehalf`'s positions.
     /// @dev Borrowing a large amount can revert for overflow.
-    /// @dev Borrowing an amount of shares may lead to borrow more assets than expected, because accrued interest
-    /// increases the assets per borrow share.
+    /// @dev Borrowing an amount of shares may lead to borrow more assets than expected due to accrued interest,
+    /// or fewer due to rounding on other borrowers' transactions.
     /// Consider using the `assets` parameter to avoid this.
     /// @param marketParams The market to borrow assets from.
     /// @param assets The amount of assets to borrow.
