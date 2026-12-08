@@ -93,7 +93,7 @@ library AdaptiveCurveIrmLib {
             endRateAtTarget = ConstantsLib.INITIAL_RATE_AT_TARGET;
         } else {
             // The speed is assumed constant between two updates, but it is in fact not constant because of interest.
-            // So the rate is always underestimated.
+            // So the end rate at target is always underestimated (the trapezoidal average can still be overestimated).
             int256 speed = ConstantsLib.ADJUSTMENT_SPEED.wMulToZero(err);
             // market.lastUpdate != 0 because it is not the first interaction with this market.
             // Safe "unchecked" cast because block.timestamp - market.lastUpdate <= block.timestamp <= type(int256).max.
