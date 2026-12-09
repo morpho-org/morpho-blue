@@ -1,18 +1,6 @@
 // SPDX-License-Identifier: MIT
 
-definition WAD() returns mathint = 10 ^ 18;
-
-function summaryWMulDown(mathint x, mathint y) returns mathint {
-    return (x * y) / WAD();
-}
-
-function summaryWDivDown(mathint x, mathint y) returns mathint {
-    return (x * WAD()) / y;
-}
-
-function summaryWDivUp(mathint x, mathint y) returns mathint {
-    return (x * WAD() + (y - 1)) / y;
-}
+import "ConsistentInstantiation.spec";
 
 // Check that LTV <= LLTV is equivalent to borrowed <= (collateralQuoted * LLTV) / WAD.
 rule ltvAgainstLltvEquivalentCheck() {
@@ -40,21 +28,18 @@ rule ltvAgainstPreLltvEquivalentCheck() {
     assert ltv > preLltv <=> borrowed > summaryWMulDown(collateralQuoted, preLltv);
 }
 
-// Check that the computed preLIF is between preLIF1 and preLIF2.
+// Check that the computed preLIF is between PRE_LIF_1 and PRE_LIF_2.
 rule preLIFBounds() {
     uint256 ltv;
-    uint256 preLltv;
-    uint256 lltv;
-    uint256 preLIF1;
-    uint256 preLIF2;
 
-    require preLltv < lltv, "safe because the constructor enforces it, see ConsistentInstantiation.spec";
-    require preLIF1 <= preLIF2, "safe because the constructor enforces it, see ConsistentInstantiation.spec";
-    require preLltv < ltv, "safe because the implementation would revert otherwise, see rule ltvAgainstPreLltvEquivalentCheck";
-    require ltv <= lltv, "safe because the implementation would revert otherwise, see rule ltvAgainstLltvEquivalentCheck";
+    requireInvariant preLltvConsistent();
+    requireInvariant preLIFConsistent();
 
-    mathint quotient = summaryWDivDown(ltv - preLltv, lltv - preLltv);
-    mathint preLIF = summaryWMulDown(quotient, preLIF2 - preLIF1) + preLIF1;
+    require currentContract.PRE_LLTV < ltv, "safe because the implementation would revert otherwise, see rule ltvAgainstPreLltvEquivalentCheck";
+    require ltv <= currentContract.LLTV, "safe because the implementation would revert otherwise, see rule ltvAgainstLltvEquivalentCheck";
 
-    assert preLIF1 <= preLIF && preLIF <= preLIF2;
+    uint256 quotient = summaryWDivDown(require_uint256(ltv - currentContract.PRE_LLTV), require_uint256(currentContract.LLTV - currentContract.PRE_LLTV));
+    uint256 preLIF = require_uint256(summaryWMulDown(quotient, require_uint256(currentContract.PRE_LIF_2 - currentContract.PRE_LIF_1)) + currentContract.PRE_LIF_1);
+
+    assert currentContract.PRE_LIF_1 <= preLIF && preLIF <= currentContract.PRE_LIF_2;
 }
