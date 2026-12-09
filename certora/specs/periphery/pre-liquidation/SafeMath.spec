@@ -6,10 +6,6 @@ function summaryWMulDown(mathint x, mathint y) returns mathint {
     return (x * y) / WAD();
 }
 
-function summaryWDivDown(mathint x, mathint y) returns mathint {
-    return (x * WAD()) / y;
-}
-
 function summaryWDivUp(mathint x, mathint y) returns mathint {
     return (x * WAD() + (y - 1)) / y;
 }
