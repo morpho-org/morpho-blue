@@ -61,8 +61,8 @@ rule preLIFBounds() {
     require currentContract.PRE_LLTV < ltv, "safe because the implementation would revert otherwise, see rule ltvAgainstPreLltvEquivalentCheck";
     require ltv <= currentContract.LLTV, "safe because the implementation would revert otherwise, see rule ltvAgainstLltvEquivalentCheck";
 
-    uint256 quotient = summaryWDivDown(require_uint256(ltv - currentContract.PRE_LLTV), require_uint256(currentContract.LLTV - currentContract.PRE_LLTV));
-    uint256 preLIF = require_uint256(summaryWMulDown(quotient, require_uint256(currentContract.PRE_LIF_2 - currentContract.PRE_LIF_1)) + currentContract.PRE_LIF_1);
+    uint256 quotient = summaryWDivDown(assert_uint256(ltv - currentContract.PRE_LLTV), assert_uint256(currentContract.LLTV - currentContract.PRE_LLTV));
+    uint256 preLIF = assert_uint256(summaryWMulDown(quotient, assert_uint256(currentContract.PRE_LIF_2 - currentContract.PRE_LIF_1)) + currentContract.PRE_LIF_1);
 
     assert currentContract.PRE_LIF_1 <= preLIF && preLIF <= currentContract.PRE_LIF_2;
 }
