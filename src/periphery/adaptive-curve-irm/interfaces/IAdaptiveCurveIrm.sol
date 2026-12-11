@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-pragma solidity >=0.5.0;
+pragma solidity >=0.8.0;
 
 import {IIrm} from "../../../interfaces/IIrm.sol";
 import {Id} from "../../../interfaces/IMorpho.sol";

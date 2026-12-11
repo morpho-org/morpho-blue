@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-pragma solidity >=0.5.0;
+pragma solidity >=0.8.0;
 
 import {Id, IMorpho} from "../../../interfaces/IMorpho.sol";
 import {IPreLiquidation, PreLiquidationParams} from "./IPreLiquidation.sol";

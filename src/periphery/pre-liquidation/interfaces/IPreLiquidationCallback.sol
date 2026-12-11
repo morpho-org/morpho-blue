@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-pragma solidity >=0.5.0;
+pragma solidity >=0.8.0;
 
 /// @title IPreLiquidationCallback
 /// @notice Interface that "pre-liquidators" willing to use the pre-liquidation callback must implement.
