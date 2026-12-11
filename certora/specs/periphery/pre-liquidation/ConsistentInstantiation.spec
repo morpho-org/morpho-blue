@@ -50,3 +50,19 @@ invariant preLIFConsistent()
             requireInvariant lltvNotZero();
         }
     }
+
+// Standalone check that the stored preLIF interpolation stays between PRE_LIF_1 and PRE_LIF_2.
+rule preLIFBounds() {
+    uint256 ltv;
+
+    requireInvariant preLltvConsistent();
+    requireInvariant preLIFConsistent();
+
+    require currentContract.PRE_LLTV < ltv, "safe because the implementation would revert otherwise, see rule ltvAgainstPreLltvEquivalentCheck";
+    require ltv <= currentContract.LLTV, "safe because the implementation would revert otherwise, see rule ltvAgainstLltvEquivalentCheck";
+
+    uint256 quotient = summaryWDivDown(assert_uint256(ltv - currentContract.PRE_LLTV), assert_uint256(currentContract.LLTV - currentContract.PRE_LLTV));
+    uint256 preLIF = assert_uint256(summaryWMulDown(quotient, assert_uint256(currentContract.PRE_LIF_2 - currentContract.PRE_LIF_1)) + currentContract.PRE_LIF_1);
+
+    assert currentContract.PRE_LIF_1 <= preLIF && preLIF <= currentContract.PRE_LIF_2;
+}
