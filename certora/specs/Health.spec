@@ -51,7 +51,7 @@ rule healthyUserCannotLoseCollateral(env e, method f, calldataarg data) filtered
 
 // Check that users without collateral also have no debt.
 // This invariant ensures that bad debt realization cannot be bypassed.
-invariant alwaysCollateralized(MorphoHarness.Id id, address borrower)
+strong invariant alwaysCollateralized(MorphoHarness.Id id, address borrower)
     borrowShares(id, borrower) != 0 => collateral(id, borrower) != 0;
 
 // Checks that passing a seized amount input to liquidate leads to repaid shares S and repaid amount A such that liquidating instead with shares S also repays the amount A.
