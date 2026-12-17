@@ -111,6 +111,7 @@ interface IMorphoBase {
     /// - The token balance of the sender (resp. receiver) should decrease (resp. increase) by exactly the given amount
     /// on `transfer` and `transferFrom`. In particular, tokens with fees on transfer are not supported.
     /// - The IRM should not re-enter Morpho.
+    /// - The oracle should not re-enter Morpho, even through view functions, as it may observe an intermediate state.
     /// - The oracle should return a price with the correct scaling.
     /// - The oracle price should not be able to change instantly such that the new price is less than the old price
     /// multiplied by LLTV*LIF. In particular, if the loan asset is a vault that can receive donations, the oracle
