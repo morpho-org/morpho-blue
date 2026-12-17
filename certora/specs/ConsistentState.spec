@@ -27,6 +27,9 @@ methods {
     // Over-approximate pure function.
     function UtilsLib.min(uint256, uint256) internal returns (uint256) => NONDET;
 
+    // The oracle STATICCALL can observe debt before borrow checks liquidity. Allow any price.
+    function _.price() external => NONDET;
+
     function _.borrowRate(MorphoHarness.MarketParams, MorphoHarness.Market) external => HAVOC_ECF;
 
     function SafeTransferLib.safeTransfer(address token, address to, uint256 value) internal => summarySafeTransferFrom(token, currentContract, to, value);
