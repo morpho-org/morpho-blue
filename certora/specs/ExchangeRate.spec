@@ -24,7 +24,7 @@ methods {
     function _.borrowRate(MorphoHarness.MarketParams, MorphoHarness.Market) external => HAVOC_ECF;
 }
 
-invariant feeInRange(MorphoHarness.Id id)
+strong invariant feeInRange(MorphoHarness.Id id)
     fee(id) <= Util.maxFee();
 
 function summaryMin(uint256 x, uint256 y) returns uint256 {

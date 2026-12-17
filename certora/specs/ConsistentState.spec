@@ -27,6 +27,9 @@ methods {
     // Over-approximate pure function.
     function UtilsLib.min(uint256, uint256) internal returns (uint256) => NONDET;
 
+    // The oracle STATICCALL can observe debt before borrow checks liquidity. Allow any price.
+    function _.price() external => NONDET;
+
     function _.borrowRate(MorphoHarness.MarketParams, MorphoHarness.Market) external => HAVOC_ECF;
 
     function SafeTransferLib.safeTransfer(address token, address to, uint256 value) internal => summarySafeTransferFrom(token, currentContract, to, value);
@@ -88,29 +91,29 @@ function summarySafeTransferFrom(address token, address from, address to, uint25
 definition isCreated(MorphoHarness.Id id) returns bool = lastUpdate(id) != 0;
 
 // Check that the fee is always lower than the max fee constant.
-invariant feeInRange(MorphoHarness.Id id)
+strong invariant feeInRange(MorphoHarness.Id id)
     fee(id) <= Util.maxFee();
 
 // Check that the accounting of totalSupplyShares is correct.
-invariant sumSupplySharesCorrect(MorphoHarness.Id id)
+strong invariant sumSupplySharesCorrect(MorphoHarness.Id id)
     to_mathint(totalSupplyShares(id)) == sumSupplyShares[id];
 
 // Check that the accounting of totalBorrowShares is correct.
-invariant sumBorrowSharesCorrect(MorphoHarness.Id id)
+strong invariant sumBorrowSharesCorrect(MorphoHarness.Id id)
     to_mathint(totalBorrowShares(id)) == sumBorrowShares[id];
 
 // Check that a market only allows borrows up to the total supply.
 // This invariant shows that markets are independent, tokens from one market cannot be taken by interacting with another market.
-invariant borrowLessThanSupply(MorphoHarness.Id id)
+strong invariant borrowLessThanSupply(MorphoHarness.Id id)
     totalBorrowAssets(id) <= totalSupplyAssets(id);
 
 // Check correctness of applying idToMarketParams() to an identifier.
-invariant hashOfMarketParamsOf(MorphoHarness.Id id)
+strong invariant hashOfMarketParamsOf(MorphoHarness.Id id)
     isCreated(id) => Util.libId(idToMarketParams_(id)) == id;
 
 // Check correctness of applying id() to a market params.
 // This invariant is useful in the following rule, to link an id back to a market.
-invariant marketParamsOfHashOf(MorphoHarness.MarketParams marketParams)
+strong invariant marketParamsOfHashOf(MorphoHarness.MarketParams marketParams)
     isCreated(Util.libId(marketParams)) => idToMarketParams_(Util.libId(marketParams)) == marketParams;
 
 // Check that the idle amount on the singleton is greater to the sum amount, that is the sum over all the markets of the total supply plus the total collateral minus the total borrow.
@@ -149,14 +152,14 @@ invariant idleAmountLessThanBalance(address token)
     }
 
 // Check that a market can only exist if its LLTV is enabled.
-invariant onlyEnabledLltv(MorphoHarness.MarketParams marketParams)
+strong invariant onlyEnabledLltv(MorphoHarness.MarketParams marketParams)
     isCreated(Util.libId(marketParams)) => isLltvEnabled(marketParams.lltv);
 
-invariant lltvSmallerThanWad(uint256 lltv)
+strong invariant lltvSmallerThanWad(uint256 lltv)
     isLltvEnabled(lltv) => lltv < Util.wad();
 
 // Check that a market can only exist if its IRM is enabled.
-invariant onlyEnabledIrm(MorphoHarness.MarketParams marketParams)
+strong invariant onlyEnabledIrm(MorphoHarness.MarketParams marketParams)
     isCreated(Util.libId(marketParams)) => isIrmEnabled(marketParams.irm);
 
 // Check the pseudo-injectivity of the hashing function id().

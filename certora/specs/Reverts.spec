@@ -38,7 +38,7 @@ definition emptyMarket(MorphoHarness.Id id) returns bool = totalSupplyAssets(id)
 definition exactlyOneZero(uint256 assets, uint256 shares) returns bool = (assets == 0 && shares != 0) || (assets != 0 && shares == 0);
 
 // This invariant catches bugs when not checking that the market is created with lastUpdate.
-invariant notCreatedIsEmpty(MorphoHarness.Id id)
+strong invariant notCreatedIsEmpty(MorphoHarness.Id id)
     !isCreated(id) => emptyMarket(id)
     {
         preserved with (env e) {
@@ -48,7 +48,7 @@ invariant notCreatedIsEmpty(MorphoHarness.Id id)
     }
 
 // Useful to ensure that authorized parties are not the zero address and so we can omit the sanity check in this case.
-invariant zeroDoesNotAuthorize(address authorized)
+strong invariant zeroDoesNotAuthorize(address authorized)
     !isAuthorized(0, authorized)
     {
         preserved setAuthorization(address _authorized, bool _newAuthorization) with (env e) {
